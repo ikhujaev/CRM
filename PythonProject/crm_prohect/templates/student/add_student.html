@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+    <meta charset="UTF-8">
+    <title>O'quvchi qo'shish</title>
+    {% load static %}
+    <link rel="stylesheet" href="{% static 'css/add_student1.css' %}">
+</head>
+<body>
+
+<div class="container">
+    <h2>O'quvchi qo'shish</h2>
+
+    <form method="POST" class="student-form">
+        {% csrf_token %}
+        {{ form.as_p }}
+
+        <button type="submit" class="btn btn-submit">
+            O'quvchi qo'shish
+        </button>
+    </form>
+
+    <a href="{% url 'students_list' %}" class="btn btn-back">Qaytish</a>
+</div>
+
+</body>
+</html>

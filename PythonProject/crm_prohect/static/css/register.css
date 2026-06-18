@@ -1,0 +1,130 @@
+/* RESET */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: "Segoe UI", sans-serif;
+}
+
+/* COLORS */
+:root {
+    --bg: #f5f7fb;
+    --card: #ffffff;
+    --text: #1f2937;
+    --input: #e5e7eb;
+    --primary: #10b981; /* green */
+    --error: #ef4444;
+}
+
+/* DARK MODE */
+@media (prefers-color-scheme: dark) {
+    :root {
+        --bg: #020617;
+        --card: #0f172a;
+        --text: #e5e7eb;
+        --input: #1e293b;
+        --primary: #34d399;
+    }
+}
+
+/* BODY */
+body {
+    min-height: 100vh;
+    background: var(--bg);
+    color: var(--text);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+/* CONTAINER */
+.container {
+    width: 100%;
+    padding: 20px;
+}
+
+/* FORM */
+.register-form {
+    max-width: 420px;
+    margin: auto;
+    background: var(--card);
+    padding: 35px;
+    border-radius: 16px;
+    box-shadow: 0 20px 45px rgba(0, 0, 0, 0.15);
+}
+
+/* TITLE */
+.register-form h2 {
+    text-align: center;
+    margin-bottom: 25px;
+}
+
+/* DJANGO FORM */
+.register-form p {
+    margin-bottom: 14px;
+}
+
+/* INPUT */
+.register-form input {
+    width: 100%;
+    padding: 12px 14px;
+    border-radius: 9px;
+    border: none;
+    background: var(--input);
+    color: var(--text);
+    font-size: 14px;
+    outline: none;
+}
+
+/* BUTTON */
+.register-form button {
+    width: 100%;
+    margin-top: 10px;
+    padding: 13px;
+    border: none;
+    border-radius: 10px;
+    background: var(--primary);
+    color: #ffffff;
+    font-size: 15px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.register-form button:hover {
+    opacity: 0.9;
+}
+
+/* ERROR */
+.errors {
+    background: rgba(239, 68, 68, 0.1);
+    color: var(--error);
+    padding: 10px;
+    border-radius: 8px;
+    font-size: 13px;
+    margin-bottom: 15px;
+}
+
+/* LOGIN LINK */
+.login-link {
+    text-align: center;
+    margin-top: 18px;
+    font-size: 14px;
+}
+
+.login-link a {
+    color: var(--primary);
+    text-decoration: none;
+    font-weight: 500;
+}
+
+.login-link a:hover {
+    text-decoration: underline;
+}
+
+/* RESPONSIVE */
+@media (max-width: 480px) {
+    .register-form {
+        padding: 25px;
+    }
+}

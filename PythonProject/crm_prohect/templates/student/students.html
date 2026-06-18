@@ -1,0 +1,93 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Talabalar ro‘yxati</title>
+    <link rel="stylesheet" href="{% static 'css/student.css' %}">
+</head>
+<body>
+
+<div class="container">
+
+    <!-- Qidiruv va Qo‘shish tugmasi -->
+    <div class="header">
+        <h1>Talabalar ro‘yxati</h1>
+
+        <div class="header-actions">
+            <form method="get" class="search-form">
+                <input
+                    type="text"
+                    name="q"
+                    placeholder="Ism yoki familiya bilan qidirish..."
+                    value="{{ q }}"
+                >
+                <button type="submit">Qidirish</button>
+            </form>
+
+            <a href="{% url 'add_student' %}" class="add-btn">+ Talaba qo‘shish</a>
+        </div>
+    </div>
+
+    <!-- Jadval -->
+    <div class="table-container">
+        <table>
+            <thead>
+                <tr>
+                    <th>T/R</th>
+                    <th>Ism-familya</th>
+                    <th>Amallar</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for student in page_obj %}
+                <tr>
+                    <td class="id-column">
+                        <a href="{% url 'student_detail' student.pk %}" class="student-id">
+                            {{ student.pk }}
+                        </a>
+                    </td>
+                    <td>
+                        <a href="{% url 'student_detail' student.pk %}" class="student-name">
+                            {{ student.first_name }} {{ student.last_name }}
+                        </a>
+                    </td>
+                    <td class="actions">
+                        <a href="{% url 'edit' student.pk %}" class="edit-link">Tahrirlash</a>
+                        <a href="{% url 'delete_student' student.pk %}" class="delete-link">O‘chirish</a>
+                        <a href="{% url 'add_payment' student.id%}">To'lo'v qo'shish</a>
+                    </td>
+                </tr>
+                {% empty %}
+                <tr>
+                    <td colspan="3" class="empty-message">
+                        Hech qanday talaba topilmadi 😕
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+
+    <!-- Pagination -->
+    <div class="pagination">
+        {% if page_obj.has_previous %}
+            <a href="?q={{ q }}&page=1" class="page-link">Birinchi</a>
+            <a href="?q={{ q }}&page={{ page_obj.previous_page_number }}" class="page-link">Oldingi</a>
+        {% endif %}
+
+        <span class="current-page">
+            {{ page_obj.number }} / {{ page_obj.paginator.num_pages }}
+        </span>
+
+        {% if page_obj.has_next %}
+            <a href="?q={{ q }}&page={{ page_obj.next_page_number }}" class="page-link">Keyingi</a>
+            <a href="?q={{ q }}&page={{ page_obj.paginator.num_pages }}" class="page-link">Oxirgi</a>
+        {% endif %}
+    </div>
+
+</div>
+<button type="submit"><a href="/">Bosh sahifaga</a></button>
+</body>
+</html>

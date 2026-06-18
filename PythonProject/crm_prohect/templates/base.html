@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EduSpace Dashboard</title>
+
+    {% load static %}
+    <link rel="stylesheet" href="{% static 'css/basee.css' %}">
+</head>
+<body>
+
+    <!-- 🌌 BACKGROUND -->
+    <div class="gradient one"></div>
+    <div class="gradient two"></div>
+
+    <!-- 🔝 NAVBAR -->
+    <header class="navbar">
+
+        <div class="logo">
+            <span>EduSpace</span>
+        </div>
+
+        <nav class="nav-links">
+            <a href="{% url 'students_list' %}">Studentlar</a>
+            <a href="{% url 'teachers_list' %}">O‘qituvchilar</a>
+            <a href="{% url 'groups_list' %}">Guruhlar</a>
+            <a href="{% url 'schedule' %}">Jadval</a>
+            <a href="{% url 'logout' %}" class="logout">Logout</a>
+        </nav>
+
+    </header>
+
+    <!-- 🧊 HERO -->
+    <main class="hero">
+
+        <div class="left">
+
+            <span class="small-text">
+                MODERN SCHOOL SYSTEM
+            </span>
+
+            <h1>
+                Education <br>
+                Dashboard
+            </h1>
+
+            <p>
+                Talabalar, guruhlar va o‘qituvchilarni
+                bitta zamonaviy platforma orqali boshqaring.
+            </p>
+
+            <div class="buttons">
+                <a href="{% url 'students_list' %}" class="btn primary">
+                    Studentlar
+                </a>
+
+                <a href="{% url 'groups_list' %}" class="btn secondary">
+                    Guruhlar
+                </a>
+            </div>
+
+        </div>
+
+        <div class="right">
+
+            <div class="glass-card">
+
+                <div class="circle"></div>
+
+                <h2>EduSpace Portal</h2>
+
+                <p>
+                    Barcha ta'lim jarayonlari uchun zamonaviy
+                    boshqaruv markazi. Talabalar, o‘qituvchilar
+                    va guruhlarni yagona platforma orqali
+                    samarali boshqaring.
+                </p>
+
+            </div>
+
+        </div>
+
+    </main>
+
+</body>
+</html>

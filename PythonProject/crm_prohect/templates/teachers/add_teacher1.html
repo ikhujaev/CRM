@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Yangi o'qituvchi qo'shish</title>
+    {% load static %}
+    <link rel="stylesheet" href="{% static 'css/add_teacher1.css' %}" />
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>Yangi o'qituvchi qo'shish</h1>
+        </div>
+
+        <div class="form-container">
+            <form method="POST">
+                {% csrf_token %}
+                {{ form.as_p }}
+
+                <button type="submit" class="submit-btn">
+                    O'qituvchi Qo'shish
+                </button>
+            </form>
+
+            <a href="{% url 'teachers_list' %}" class="back-link">← Ro'yxatga qaytish</a>
+        </div>
+    </div>
+</body>
+</html>

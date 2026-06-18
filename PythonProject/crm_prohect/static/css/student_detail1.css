@@ -1,0 +1,227 @@
+/* =========================
+   RESET
+========================= */
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+body{
+    font-family:'Segoe UI', sans-serif;
+    min-height:100vh;
+
+    display:flex;
+    justify-content:center;
+    align-items:center;
+
+    background:linear-gradient(
+        135deg,
+        #0f172a,
+        #020617
+    );
+
+    color:white;
+}
+
+/* =========================
+   PAGE LAYOUT
+========================= */
+
+.page{
+    width:90%;
+    max-width:700px;
+
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    gap:25px;
+}
+
+/* =========================
+   CARD
+========================= */
+
+.card{
+    width:100%;
+
+    padding:40px;
+
+    border-radius:24px;
+
+    background:rgba(255,255,255,.06);
+
+    border:1px solid rgba(255,255,255,.1);
+
+    backdrop-filter:blur(20px);
+
+    box-shadow:
+        0 25px 60px rgba(0,0,0,.4);
+
+    text-align:center;
+
+    position:relative;
+    overflow:hidden;
+}
+
+/* decorative glow */
+.card::before{
+    content:"";
+    position:absolute;
+
+    width:200px;
+    height:200px;
+
+    background:linear-gradient(
+        135deg,
+        #00d4aa,
+        #3b82f6
+    );
+
+    filter:blur(80px);
+    opacity:.3;
+
+    top:-50px;
+    right:-50px;
+}
+
+.card h1{
+    font-size:34px;
+    font-weight:800;
+
+    margin-bottom:25px;
+
+    background:linear-gradient(
+        90deg,
+        #00d4aa,
+        #60a5fa
+    );
+
+    -webkit-background-clip:text;
+    -webkit-text-fill-color:transparent;
+}
+
+/* =========================
+   INFO
+========================= */
+
+.info{
+    display:flex;
+    flex-direction:column;
+    gap:15px;
+
+    font-size:16px;
+}
+
+.info p{
+    color:#cbd5e1;
+}
+
+.info span{
+    color:#ffffff;
+    font-weight:700;
+}
+
+/* =========================
+   LINK BUTTON
+========================= */
+
+.payments-link{
+    margin-top:15px;
+
+    display:inline-block;
+
+    text-decoration:none;
+
+    padding:12px 18px;
+
+    border-radius:12px;
+
+    font-weight:600;
+
+    color:white;
+
+    background:linear-gradient(
+        135deg,
+        #10b981,
+        #2563eb
+    );
+
+    transition:.3s;
+}
+
+.payments-link:hover{
+    transform:translateY(-3px);
+}
+
+/* =========================
+   BACK BUTTON
+========================= */
+
+.btn-back{
+    text-decoration:none;
+
+    padding:12px 22px;
+
+    border-radius:12px;
+
+    color:white;
+    font-weight:600;
+
+    background:rgba(255,255,255,.08);
+
+    border:1px solid rgba(255,255,255,.1);
+
+    transition:.3s;
+}
+
+.btn-back:hover{
+    background:#2563eb;
+    border-color:#2563eb;
+}
+
+/* =========================
+   MOBILE
+========================= */
+
+@media(max-width:600px){
+
+    .card{
+        padding:25px;
+    }
+
+    .card h1{
+        font-size:26px;
+    }
+}
+.back-btn{
+    display:inline-block;
+
+    margin-top:25px;
+
+    padding:12px 18px;
+
+    border-radius:12px;
+
+    text-decoration:none;
+
+    font-weight:600;
+
+    color:white;
+
+    background:linear-gradient(
+        135deg,
+        #10b981,
+        #2563eb
+    );
+
+    border:1px solid rgba(255,255,255,.1);
+
+    transition:.3s;
+}
+
+.back-btn:hover{
+    transform:translateY(-4px);
+    box-shadow:0 15px 35px rgba(0,0,0,.3);
+}

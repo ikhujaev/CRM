@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+    <meta charset="UTF-8">
+    <title>To'lovlar</title>
+    {% load static %}
+    <link rel="stylesheet" href="{% static 'css/payment.css' %}">
+</head>
+<body>
+
+<div class="container">
+    <h1>
+        {{ student.first_name }} {{ student.last_name }} – To'lovlar
+    </h1>
+
+    <table>
+        <thead>
+            <tr>
+                <th>Fan</th>
+                <th>Summa</th>
+                <th>Sana</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for p in payments %}
+                <tr>
+                    <td>{{ p.subject.g_name }}</td>
+                    <td>{{ p.amount }} so'm</td>
+                    <td>{{ p.fee_day|date:"d.m.Y H:i" }}</td>
+                </tr>
+            {% empty %}
+                <tr>
+                    <td colspan="3" class="empty">To'lovlar mavjud emas</td>
+                </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+
+    <a href="{% url 'students_list' %}" class="btn-back">Qaytish</a>
+</div>
+
+</body>
+</html>

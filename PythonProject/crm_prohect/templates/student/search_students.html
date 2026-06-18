@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Title</title>
+</head>
+<body>
+<form method="get">
+    <input type="text" name="q" placeholder="Ism yoki guruh" value="{{ query }}">
+    <button type="submit">Qidirish</button>
+</form>
+
+<hr>
+
+{% if students %}
+    <ul>
+    {% for student in students %}
+        <li>{{ student.name }} — {{ student.group }}</li>
+    {% endfor %}
+    </ul>
+{% else %}
+    <p>Natija topilmadi</p>
+{% endif %}
+
+</body>
+</html>

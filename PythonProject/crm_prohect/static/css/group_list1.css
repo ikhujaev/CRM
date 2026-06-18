@@ -1,0 +1,182 @@
+/* =========================
+   RESET
+========================= */
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+body{
+    font-family:'Segoe UI', sans-serif;
+    min-height:100vh;
+
+    background:linear-gradient(
+        135deg,
+        #0f172a,
+        #020617
+    );
+
+    color:white;
+
+    padding:40px 20px;
+}
+
+/* =========================
+   CONTAINER
+========================= */
+
+.container{
+    max-width:1000px;
+    margin:auto;
+
+    padding:35px;
+
+    background:rgba(255,255,255,.06);
+
+    border:1px solid rgba(255,255,255,.1);
+
+    border-radius:24px;
+
+    backdrop-filter:blur(20px);
+
+    box-shadow:0 25px 60px rgba(0,0,0,.4);
+}
+
+/* =========================
+   HEADER
+========================= */
+
+.header{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    flex-wrap:wrap;
+
+    margin-bottom:25px;
+}
+
+.header h2{
+    font-size:30px;
+    font-weight:800;
+
+    background:linear-gradient(
+        90deg,
+        #00d4aa,
+        #60a5fa
+    );
+
+    -webkit-background-clip:text;
+    -webkit-text-fill-color:transparent;
+}
+
+/* =========================
+   BUTTON
+========================= */
+
+.btn{
+    text-decoration:none;
+
+    padding:12px 18px;
+
+    border-radius:12px;
+
+    font-weight:600;
+
+    color:white;
+
+    background:linear-gradient(
+        135deg,
+        #10b981,
+        #2563eb
+    );
+
+    transition:.3s;
+}
+
+.btn:hover{
+    transform:translateY(-3px);
+}
+
+/* =========================
+   TABLE
+========================= */
+
+table{
+    width:100%;
+    border-collapse:collapse;
+
+    overflow:hidden;
+    border-radius:16px;
+}
+
+thead{
+    background:rgba(255,255,255,.08);
+}
+
+th, td{
+    padding:16px;
+    text-align:left;
+}
+
+tbody tr{
+    border-top:1px solid rgba(255,255,255,.08);
+    transition:.3s;
+}
+
+tbody tr:hover{
+    background:rgba(255,255,255,.05);
+}
+
+/* =========================
+   ACTIONS
+========================= */
+
+.actions a{
+    text-decoration:none;
+    font-weight:600;
+    margin-right:10px;
+}
+
+.actions a:first-child{
+    color:#facc15; /* edit */
+}
+
+.actions a:last-child{
+    color:#ef4444; /* delete */
+}
+
+/* =========================
+   BACK BUTTON
+========================= */
+
+body > button{
+    display:block;
+    margin:25px auto 0;
+
+    border:none;
+
+    padding:14px 22px;
+
+    border-radius:12px;
+
+    background:rgba(255,255,255,.08);
+
+    border:1px solid rgba(255,255,255,.1);
+
+    cursor:pointer;
+
+    transition:.3s;
+}
+
+body > button a{
+    text-decoration:none;
+    color:white;
+    font-weight:600;
+}
+
+body > button:hover{
+    background:#2563eb;
+    border-color:#2563eb;
+}

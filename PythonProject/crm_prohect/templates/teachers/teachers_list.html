@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Title</title>
+    {% load static %}
+    <link rel="stylesheet" href="{% static 'css/teachers.css' %}">
+</head>
+<body>
+<div class="container">
+    <div class="header">
+        <h1>Teachers List</h1>
+        <div>
+            <a href="{% url 'add_teacher' %}" class="btn">O'qituvchi Qo'shish</a>
+            <a href="{% url 'groups_list' %}" class="btn btn-secondary">Guruhlar</a>
+        </div>
+    </div>
+
+    <table>
+        <thead>
+            <tr>
+                <th>T/R</th>
+                <th>Full name</th>
+                <th>Phone</th>
+                <th>Salary</th>
+                <th>Actions</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for teacher in teachers %}
+            <tr>
+                <td data-label="T/R"><a href="{% url 'teacher_detail' teacher.pk %}">{{ teacher.id }}</a></td>
+                <td data-label="Full name">{{ teacher.name }}</td>
+                <td data-label="Phone">{{ teacher.phone }}</td>
+                <td data-label="Salary">{{ teacher.salary }}</td>
+                <td data-label="Actions" class="action-links">
+                    <a href="{% url 'edit_teacher' teacher.pk %}">edit</a> |
+                    <a href="{% url 'delete_teacher' teacher.pk %}">delete</a>
+                </td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+    <a href="/" class="back-btn">
+    ← Bosh sahifaga qaytish
+</a>
+</div>
+
+</body>
+</html>

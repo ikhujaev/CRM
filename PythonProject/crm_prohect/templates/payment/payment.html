@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+    <meta charset="UTF-8">
+    <title>To'lov qo'shish</title>
+    {% load static %}
+    <link rel="stylesheet" href="{% static 'css/payment_form1.css' %}">
+</head>
+<body>
+
+<div class="container">
+    <h2>To'lov qo'shish</h2>
+
+    <form method="post" class="payment-form">
+        {% csrf_token %}
+
+        <label for="subject">Guruh</label>
+        <select name="subject" id="subject" required>
+            <option value="">-- Guruh tanlang --</option>
+            {% for g in subjects %}
+                <option value="{{ g.id }}">{{ g.g_name }}</option>
+            {% endfor %}
+        </select>
+
+        <label for="amount">Oylik to‘lov</label>
+        <input type="number" name="amount" id="amount" placeholder="Masalan: 500000" required>
+
+        <button type="submit" class="btn-submit">Saqlash</button>
+    </form>
+
+    <a href="{% url 'students_list' %}" class="btn-back">Qaytish</a>
+</div>
+
+</body>
+</html>
+

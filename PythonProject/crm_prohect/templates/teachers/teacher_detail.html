@@ -1,0 +1,52 @@
+{% load static %}
+
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+    <meta charset="UTF-8">
+    <title>O'qituvchi Tafsiloti</title>
+    <link rel="stylesheet" href="{% static 'css/teacher_detail1.css' %}">
+</head>
+<body>
+<div class="container">
+
+    <!-- hamma content -->
+    <h2 class="teacher-name">O‘qituvchi: {{ teacher1.name }}</h2>
+    <p class="teacher-info">Telefon: {{ teacher1.phone }}</p>
+    <p class="teacher-info">Maosh: {{ teacher1.salary }}</p>
+
+    <hr>
+
+    <h3 class="groups-title">Guruhlar:</h3>
+
+    {% if groups2 %}
+        <div class="groups-list">
+            {% for group3 in groups2 %}
+                <div class="group-card">
+                    <h4 class="group-name">{{ group3 }}</h4>
+                    <p>Fan: {{ group3 }}</p>
+                    <p>To‘lov: {{ group3.g_payment }}</p>
+                    <p>
+                        Vaqt:
+                        {% if group3.starting_time and group3.end_time %}
+                            {{ group3.starting_time|time:"H:i" }} - {{ group3.end_time|time:"H:i" }}
+                        {% else %}
+                            Belgilanmagan
+                        {% endif %}
+                    </p>
+                    <p>O‘quvchilar soni: {{ group3.students_amount }}</p>
+                </div>
+            {% endfor %}
+        </div>
+    {% else %}
+        <p class="no-groups">Bu o‘qituvchiga hozircha guruh biriktirilmagan.</p>
+    {% endif %}
+
+    <!-- BUTTON ENDIDA container ichida -->
+    <a href="{% url 'teachers_list' %}" class="back-btn">
+        ← Ro'yxatga qaytish
+    </a>
+
+</div>
+</body>
+</html>

@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Groups</title>
+    {% load static %}
+    <link rel="stylesheet" href="{% static 'css/group_list1.css' %}">
+</head>
+<body>
+
+<div class="container">
+
+    <div class="header">
+        <h2>Available Groups</h2>
+        <a class="btn" href="{% url 'add_group' %}">Guruh Qo‘shish</a>
+    </div>
+
+    <table>
+        <thead>
+            <tr>
+                <th>Group Name</th>
+                <th>Name</th>
+                <th>Payment</th>
+                <th>Actions</th>
+            </tr>
+        </thead>
+        <tbody>
+        {% for it in groups1 %}
+            <tr>
+                <td>{{ it.g_name }}</td>
+                <td>{{ teacher }}</td>
+                <td>{{ it.g_payment }}</td>
+                <td class="actions">
+                    <a href="{% url 'edit_group' it.pk %}">Edit</a>
+                    |
+                    <a href="{% url 'delete_group' it.pk %}">Delete</a>
+                </td>
+            </tr>
+        {% endfor %}
+        </tbody>
+    </table>
+
+</div>
+<button type="submit"><a href="/">Bosh sahifaga</a></button>
+</body>
+</html>

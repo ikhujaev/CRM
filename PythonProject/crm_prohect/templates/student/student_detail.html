@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+    <meta charset="UTF-8">
+    <title>O'quvchi / O'qituvchi ma'lumotlari</title>
+    {% load static %}
+    <link rel="stylesheet" href="{% static 'css/student_detail1.css' %}">
+</head>
+<body>
+
+<div class="page">
+    <div class="card">
+        <h1>{{ student.first_name }} {{ student.last_name }}</h1>
+
+        <div class="info">
+            <p><span>Telefon:</span> {{ student.phone_number }}</p>
+            <p><span>Daraja:</span> {{ student.degree }}</p>
+
+            <a class="payments-link" href="{% url 'payment_list' student.id %}">
+                To'lovlar ro'yxati
+            </a>
+        </div>
+    </div>
+
+    <a href="{%url 'students_list' %}" class="btn-back">Qaytish</a>
+</div>
+
+</body>
+</html>

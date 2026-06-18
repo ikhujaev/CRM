@@ -1,0 +1,140 @@
+/* =========================
+   RESET
+========================= */
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+body{
+    font-family:'Segoe UI', sans-serif;
+    min-height:100vh;
+
+    background:linear-gradient(
+        135deg,
+        #0f172a,
+        #020617
+    );
+
+    color:white;
+
+    display:flex;
+    justify-content:center;
+    align-items:center;
+
+    padding:40px 20px;
+}
+
+/* =========================
+   CONTAINER
+========================= */
+
+.container{
+    width:100%;
+    max-width:900px;
+
+    padding:40px;
+
+    background:rgba(255,255,255,.06);
+
+    border:1px solid rgba(255,255,255,.1);
+
+    border-radius:24px;
+
+    backdrop-filter:blur(20px);
+
+    box-shadow:0 25px 60px rgba(0,0,0,.4);
+
+    text-align:center;
+}
+
+/* =========================
+   TITLE
+========================= */
+
+.container h1{
+    font-size:28px;
+    margin-bottom:25px;
+
+    background:linear-gradient(
+        90deg,
+        #00d4aa,
+        #60a5fa
+    );
+
+    -webkit-background-clip:text;
+    -webkit-text-fill-color:transparent;
+}
+
+/* =========================
+   TABLE
+========================= */
+
+table{
+    width:100%;
+    border-collapse:collapse;
+
+    overflow:hidden;
+    border-radius:16px;
+}
+
+thead{
+    background:rgba(255,255,255,.08);
+}
+
+th, td{
+    padding:16px;
+    text-align:left;
+}
+
+tbody tr{
+    border-top:1px solid rgba(255,255,255,.08);
+    transition:.3s;
+}
+
+tbody tr:hover{
+    background:rgba(255,255,255,.05);
+}
+
+/* =========================
+   EMPTY STATE
+========================= */
+
+.empty{
+    text-align:center;
+    color:#94a3b8;
+    padding:20px;
+}
+
+/* =========================
+   BACK BUTTON
+========================= */
+
+.btn-back{
+    display:inline-block;
+
+    margin-top:25px;
+
+    padding:12px 20px;
+
+    border-radius:12px;
+
+    text-decoration:none;
+
+    color:white;
+    font-weight:600;
+
+    background:rgba(255,255,255,.08);
+
+    border:1px solid rgba(255,255,255,.1);
+
+    transition:.3s;
+}
+
+.btn-back:hover{
+    background:#2563eb;
+    border-color:#2563eb;
+    transform:translateY(-3px);
+}

@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    {% load static %}
+    <link rel="stylesheet" href="{% static 'css/edit_teacher1.css' %}" />
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>{{ teacher.name }} - Tahrirlash</h1>
+        </div>
+
+        <div class="form-container">
+            <form method="POST">
+                {% csrf_token %}
+                {{ form.as_p }}
+
+                <button type="submit" class="submit-btn">
+                    O'qituvchini Saqlash
+                </button>
+            </form>
+            <a href="{% url 'teachers_list' %}" class="back-link">← Orqaga qaytish</a>
+        </div>
+    </div>
+</body>
+</html>
